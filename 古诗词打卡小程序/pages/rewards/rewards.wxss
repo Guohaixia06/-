@@ -1,0 +1,634 @@
+/* pages/rewards/rewards.wxss */
+
+/* 积分概览卡片样式 */
+.points-overview-card {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(218, 165, 32, 0.3);
+}
+
+.points-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.points-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(139, 69, 19, 0.2);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.share-button:active {
+  background: rgba(139, 69, 19, 0.3);
+}
+
+.share-icon {
+  font-size: 18px;
+}
+
+.points-content {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.points-value-section {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.points-value {
+  font-size: 36px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.points-label {
+  font-size: 14px;
+  color: #8B4513;
+  font-weight: bold;
+}
+
+.points-description {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.description-text {
+  font-size: 13px;
+  color: #8B4513;
+  opacity: 0.9;
+}
+
+/* 成就展示样式 */
+.achievements-section {
+  background: #FFFAF0;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.achievement-stats {
+  background: rgba(139, 69, 19, 0.1);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.stats-text {
+  font-size: 14px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.achievements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.achievement-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background: rgba(139, 69, 19, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(139, 69, 19, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.achievement-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.15);
+}
+
+.achievement-item.unlocked {
+  background: rgba(34, 139, 34, 0.05);
+  border-color: rgba(34, 139, 34, 0.2);
+}
+
+.achievement-icon-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.achievement-icon {
+  font-size: 28px;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.achievement-icon.active {
+  opacity: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.achievement-status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.achievement-status.unlocked {
+  background: rgba(34, 139, 34, 0.1);
+  color: #228B22;
+}
+
+.achievement-status.locked {
+  background: rgba(139, 69, 19, 0.1);
+  color: #999;
+}
+
+.status-text {
+  font-size: 11px;
+}
+
+.achievement-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.achievement-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.achievement-description {
+  font-size: 13px;
+  color: #666;
+}
+
+.achievement-points {
+  display: flex;
+  align-items: center;
+}
+
+.points-badge {
+  font-size: 12px;
+  font-weight: bold;
+  color: #DAA520;
+  padding: 4px 10px;
+  background: rgba(218, 165, 32, 0.1);
+  border-radius: 8px;
+}
+
+/* 级别进度样式 */
+.level-rewards-section {
+  background: #FFFAF0;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.level-progress-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.level-progress-item {
+  padding: 14px;
+  background: rgba(139, 69, 19, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.level-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.level-name {
+  font-size: 15px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.level-stats {
+  font-size: 14px;
+  color: #666;
+}
+
+.level-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(139, 69, 19, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.level-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8B4513 0%, #DAA520 100%);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.level-percentage {
+  text-align: right;
+}
+
+.percentage-text {
+  font-size: 14px;
+  font-weight: bold;
+  color: #DAA520;
+}
+
+/* 兑换商城样式 */
+.exchange-shop-section {
+  background: #FFFAF0;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.shop-balance {
+  background: linear-gradient(135deg, rgba(218, 165, 32, 0.1) 0%, rgba(255, 215, 0, 0.1) 100%);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.balance-text {
+  font-size: 14px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.exchange-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.exchange-item {
+  background: rgba(139, 69, 19, 0.02);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 2px solid rgba(139, 69, 19, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.exchange-item.available {
+  background: rgba(34, 139, 34, 0.02);
+  border-color: rgba(34, 139, 34, 0.2);
+}
+
+.exchange-item:active {
+  transform: scale(0.98);
+}
+
+.item-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: rgba(139, 69, 19, 0.05);
+  border-radius: 12px;
+  margin: 0 auto;
+}
+
+.item-icon {
+  font-size: 28px;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+
+.item-name {
+  font-size: 15px;
+  font-weight: bold;
+  color: #333;
+}
+
+.item-description {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.4;
+}
+
+.item-points {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px;
+  padding: 8px;
+  background: rgba(139, 69, 19, 0.05);
+  border-radius: 8px;
+}
+
+.points-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #DAA520;
+}
+
+.points-unit {
+  font-size: 12px;
+  color: #8B4513;
+}
+
+.item-status {
+  text-align: center;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.status-text {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.status-text.available {
+  color: #228B22;
+}
+
+.status-text.unavailable {
+  color: #999;
+}
+
+/* 积分说明样式 */
+.points-explanation-section {
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.03) 0%, rgba(218, 165, 32, 0.03) 100%);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.explanation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.explanation-header {
+  margin-bottom: 10px;
+}
+
+.explanation-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.explanation-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rule-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  background: rgba(139, 69, 19, 0.02);
+  border-radius: 10px;
+}
+
+.rule-icon {
+  font-size: 20px;
+}
+
+.rule-content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rule-text {
+  font-size: 14px;
+  color: #666;
+}
+
+.rule-points {
+  font-size: 14px;
+  font-weight: bold;
+  color: #DAA520;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #FFFAF0;
+  border-radius: 16px;
+  padding: 20px;
+  width: 85%;
+  max-width: 340px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.modal-close {
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 兑换确认信息样式 */
+.exchange-confirm-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.confirm-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(139, 69, 19, 0.02);
+  border-radius: 10px;
+}
+
+.confirm-icon {
+  font-size: 32px;
+}
+
+.confirm-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.confirm-description {
+  padding: 12px;
+  background: rgba(139, 69, 19, 0.02);
+  border-radius: 10px;
+}
+
+.description-text {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.confirm-points {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(218, 165, 32, 0.05);
+  border-radius: 10px;
+}
+
+.points-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.points-row.highlight {
+  font-weight: bold;
+  color: #8B4513;
+  padding-top: 8px;
+  border-top: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.points-label {
+  font-size: 14px;
+  color: #666;
+}
+
+.points-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+/* 弹窗底部样式 */
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.modal-button {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-button:active {
+  transform: scale(0.98);
+}
+
+.modal-cancel {
+  background: rgba(139, 69, 19, 0.05);
+  color: #8B4513;
+}
+
+.modal-confirm {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  color: #fff;
+}
+
+/* 底部提示样式 */
+.footer-notice {
+  text-align: center;
+  padding: 20px;
+  margin-top: 10px;
+}
+
+.notice-text {
+  font-size: 12px;
+  color: #999;
+  font-style: italic;
+}

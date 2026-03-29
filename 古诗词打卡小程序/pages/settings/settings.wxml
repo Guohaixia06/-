@@ -1,0 +1,246 @@
+<!--pages/settings/settings.wxml-->
+<view class="container">
+  <!-- 用户统计卡片 -->
+  <view class="user-stats-card">
+    <view class="stats-header">
+      <text class="stats-title">📊 我的成绩</text>
+    </view>
+    
+    <view class="stats-content">
+      <view class="stats-row">
+        <view class="stats-item">
+          <text class="stats-value">{{userStats.totalCheckIns}}</text>
+          <text class="stats-label">累计背诵</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value">{{userStats.consecutiveDays}}</text>
+          <text class="stats-label">连续打卡</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value">{{userStats.totalDays}}</text>
+          <text class="stats-label">学习天数</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置选项 -->
+  <view class="settings-section">
+    <view class="section-title">⚙️ 学习设置</view>
+
+    <!-- 每日目标设置 -->
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">每日目标</text>
+        <text class="setting-description">设置每天背诵的古诗词数量</text>
+      </view>
+      <view class="setting-control" bindtap="showGoalSelector">
+        <text class="control-value">{{userSettings.dailyGoal}}首/天</text>
+        <text class="control-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 级别选择 -->
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">当前级别</text>
+        <text class="setting-description">选择适合您的学习难度</text>
+      </view>
+      <view class="level-selector">
+        <block wx:for="{{levels}}" wx:key="*this">
+          <view 
+            class="level-option {{userSettings.currentLevel === item ? 'active' : ''}}" 
+            data-level="{{item}}"
+            bindtap="switchLevel">
+            <text class="level-text">{{item}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 提醒时间设置 -->
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">提醒时间</text>
+        <text class="setting-description">设置每日学习提醒</text>
+      </view>
+      <view class="setting-control" bindtap="showTimeSelector">
+        <text class="control-value">{{userSettings.reminderTime}}</text>
+        <text class="control-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 声音和震动设置 -->
+  <view class="settings-section">
+    <view class="section-title">🔊 通知设置</view>
+
+    <!-- 声音开关 -->
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">声音提示</text>
+        <text class="setting-description">打卡成功时播放提示音</text>
+      </view>
+      <view class="setting-switch" bindtap="toggleSound">
+        <view class="switch-track {{userSettings.soundEnabled ? 'active' : ''}}">
+          <view class="switch-thumb {{userSettings.soundEnabled ? 'active' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 震动开关 -->
+    <view class="setting-item">
+      <view class="setting-info">
+        <text class="setting-label">震动反馈</text>
+        <text class="setting-description">打卡成功时震动提示</text>
+      </view>
+      <view class="setting-switch" bindtap="toggleVibration">
+        <view class="switch-track {{userSettings.vibrationEnabled ? 'active' : ''}}">
+          <view class="switch-thumb {{userSettings.vibrationEnabled ? 'active' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 当前级别进度 -->
+  <view class="settings-section">
+    <view class="section-title">📈 {{userSettings.currentLevel}}进度</view>
+    
+    <view class="level-progress-card">
+      <view class="progress-info">
+        <text class="progress-label">已完成</text>
+        <text class="progress-value">{{getLevelProgress().completed}}/{{getLevelProgress().total}}</text>
+      </view>
+      
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{getLevelProgress().percentage}}%"></view>
+      </view>
+      
+      <view class="progress-percentage">
+        <text class="percentage-text">{{getLevelProgress().percentage}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="settings-section">
+    <view class="section-title">💾 数据管理</view>
+
+    <!-- 导出数据 -->
+    <view class="setting-item" bindtap="exportData">
+      <view class="setting-info">
+        <text class="setting-label">导出学习数据</text>
+        <text class="setting-description">将学习进度导出为文本</text>
+      </view>
+      <view class="setting-control">
+        <text class="control-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 清除缓存 -->
+    <view class="setting-item" bindtap="clearCache">
+      <view class="setting-info">
+        <text class="setting-label">清除缓存</text>
+        <text class="setting-description">清除临时缓存数据</text>
+      </view>
+      <view class="setting-control">
+        <text class="control-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 重置进度 -->
+    <view class="setting-item setting-danger" bindtap="resetProgress">
+      <view class="setting-info">
+        <text class="setting-label">重置学习进度</text>
+        <text class="setting-description text-danger">清除所有打卡记录，不可恢复</text>
+      </view>
+      <view class="setting-control">
+        <text class="control-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成就展示 -->
+  <view class="settings-section">
+    <view class="setting-item" bindtap="viewAchievements">
+      <view class="setting-info">
+        <text class="setting-label">我的成就</text>
+        <text class="setting-description">查看已获得的学习成就</text>
+      </view>
+      <view class="setting-control">
+        <text class="control-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 关于信息 -->
+  <view class="settings-section">
+    <view class="section-title">ℹ️ 关于</view>
+    
+    <view class="about-card">
+      <view class="about-title">古诗词背诵打卡</view>
+      <view class="about-version">版本 1.0.0</view>
+      <view class="about-description">
+        诗词背诵打卡小程序，帮助您系统学习古诗词，培养良好的学习习惯。
+      </view>
+      <view class="about-features">
+        <text class="feature-item">• 每日打卡功能</text>
+        <text class="feature-item">• 分级学习系统</text>
+        <text class="feature-item">• 智能推荐诗词</text>
+        <text class="feature-item">• 奖励机制</text>
+        <text class="feature-item">• 国风界面设计</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每日目标选择器弹窗 -->
+  <view class="modal-overlay" wx:if="{{showGoalSelector}}" bindtap="hideGoalSelector">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">选择每日目标</text>
+        <view class="modal-close" bindtap="hideGoalSelector">✕</view>
+      </view>
+      
+      <view class="goal-options">
+        <block wx:for="{{goalOptions}}" wx:key="*this">
+          <view 
+            class="goal-option {{userSettings.dailyGoal === item ? 'selected' : ''}}" 
+            data-goal="{{item}}"
+            bindtap="selectGoal">
+            <text class="goal-text">{{item}}首/天</text>
+            <view class="goal-check {{userSettings.dailyGoal === item ? 'visible' : ''}}">✓</view>
+          </view>
+        </block>
+      </view>
+      
+      <view class="modal-footer">
+        <view class="modal-button modal-cancel" bindtap="hideGoalSelector">取消</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 时间选择器弹窗 -->
+  <view class="modal-overlay" wx:if="{{showTimeSelector}}" bindtap="hideTimeSelector">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">设置提醒时间</text>
+        <view class="modal-close" bindtap="hideTimeSelector">✕</view>
+      </view>
+      
+      <picker mode="time" value="{{userSettings.reminderTime}}" bindchange="selectTime">
+        <view class="time-picker">
+          <text class="time-display">{{userSettings.reminderTime}}</text>
+        </view>
+      </picker>
+      
+      <view class="modal-footer">
+        <view class="modal-button modal-cancel" bindtap="hideTimeSelector">取消</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 页面底部提示 -->
+  <view class="page-footer">
+    <text class="footer-text">坚持每天背诵，积累诗词文化底蕴</text>
+  </view>
+</view>

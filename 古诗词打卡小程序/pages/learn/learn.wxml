@@ -1,0 +1,133 @@
+<!--pages/learn/learn.wxml-->
+<view class="container">
+  <!-- 级别选择器 -->
+  <view class="level-selector">
+    <view class="level-tabs">
+      <block wx:for="{{levels}}" wx:key="*this">
+        <view 
+          class="level-tab {{currentLevel === item ? 'active' : ''}}" 
+          data-level="{{item}}"
+          bindtap="switchLevel">
+          <text class="level-name">{{item}}</text>
+          <view class="level-progress">
+            <text class="progress-text">{{levelStats[item].completed}}/{{levelStats[item].total}}</text>
+            <view class="mini-progress-bar">
+              <view 
+                class="mini-progress-fill" 
+                style="width: {{levelStats[item].total > 0 ? levelStats[item].completed / levelStats[item].total * 100 : 0}}%">
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-box">
+      <input 
+        class="search-input"
+        placeholder="搜索诗词、作者、朝代..."
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+      />
+      <view class="search-actions">
+        <text class="clear-btn" bindtap="onClearSearch" wx:if="{{searchKeyword}}">清除</text>
+        <text class="search-icon">🔍</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学习进度概览 -->
+  <view class="progress-overview">
+    <view class="overview-card">
+      <view class="overview-info">
+        <text class="overview-title">{{currentLevel}}学习进度</text>
+        <text class="overview-percentage">{{getProgressPercentage()}}%</text>
+      </view>
+      <view class="overview-bar">
+        <view class="overview-progress" style="width: {{getProgressPercentage()}}%"></view>
+      </view>
+      <view class="overview-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{levelStats[currentLevel].completed}}</text>
+          <text class="stat-label">已完成</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{levelStats[currentLevel].total - levelStats[currentLevel].completed}}</text>
+          <text class="stat-label">待学习</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{levelStats[currentLevel].total}}</text>
+          <text class="stat-label">总数</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 诗词列表 -->
+  <view class="poems-list">
+    <block wx:for="{{poems}}" wx:key="id">
+      <view 
+        class="poem-item {{isCompleted(item.id) ? 'completed' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="goToDetail">
+        <view class="poem-content">
+          <view class="poem-header">
+            <view class="poem-title-section">
+              <text class="poem-title">{{item.title}}</text>
+              <view class="status-indicator">
+                <view class="status-dot {{isCompleted(item.id) ? 'completed' : 'pending'}}"></view>
+                <text class="status-text">{{isCompleted(item.id) ? '已背诵' : '待背诵'}}</text>
+              </view>
+            </view>
+            <text class="poem-author">{{item.author}} · {{item.dynasty}}</text>
+          </view>
+          
+          <view class="poem-preview">
+            <text class="preview-text">{{item.content.split('\n')[0]}}</text>
+            <text class="preview-ellipsis">...</text>
+          </view>
+
+          <view class="poem-footer">
+            <view class="poem-tags">
+              <text class="tag tag-primary">难度{{item.difficulty}}</text>
+              <block wx:for="{{item.keywords}}" wx:for-item="keyword" wx:key="*this">
+                <text class="tag tag-warning">{{keyword}}</text>
+              </block>
+            </view>
+            <view class="poem-action">
+              <text class="action-text">{{isCompleted(item.id) ? '复习' : '学习'}}</text>
+              <text class="action-icon">{{isCompleted(item.id) ? '📖' : '➤'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{poems.length === 0}}">
+      <text class="empty-icon">📚</text>
+      <text class="empty-text">没有找到相关诗词</text>
+      <text class="empty-hint">试试搜索其他关键词</text>
+    </view>
+  </view>
+
+  <!-- 学习提示 -->
+  <view class="learning-tips" wx:if="{{poems.length > 0}}">
+    <view class="tips-card">
+      <view class="tips-header">
+        <text class="tips-title">💡 学习建议</text>
+      </view>
+      <view class="tips-content">
+        <text class="tips-text">• 每天坚持背诵1-2首诗词</text>
+        <text class="tips-text">• 先理解诗词的含义再记忆</text>
+        <text class="tips-text">• 利用关键词和注释帮助记忆</text>
+        <text class="tips-text">• 定期复习已背诵的诗词</text>
+      </view>
+    </view>
+  </view>
+</view>

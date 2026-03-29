@@ -1,0 +1,230 @@
+<!--pages/rewards/rewards.wxml-->
+<view class="container">
+  <!-- 积分概览 -->
+  <view class="points-overview-card">
+    <view class="points-header">
+      <text class="points-title">🏆 我的积分</text>
+      <view class="share-button" bindtap="shareRewards">
+        <text class="share-icon">📤</text>
+      </view>
+    </view>
+    
+    <view class="points-content">
+      <view class="points-value-section">
+        <text class="points-value">{{rewardPoints}}</text>
+        <text class="points-label">积分</text>
+      </view>
+      
+      <view class="points-description">
+        <text class="description-text">通过打卡和学习获得积分</text>
+        <text class="description-text">积分可用于兑换精美礼品</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成就展示 -->
+  <view class="achievements-section">
+    <view class="section-header">
+      <text class="section-title">🎖️ 我的成就</text>
+      <view class="achievement-stats">
+        <text class="stats-text">{{getUnlockedCount()}}/{{getTotalRewardsCount()}}</text>
+      </view>
+    </view>
+
+    <view class="achievements-list">
+      <block wx:for="{{rewards}}" wx:key="id">
+        <view 
+          class="achievement-item {{item.unlocked ? 'unlocked' : 'locked'}}"
+          data-reward="{{item}}"
+          bindtap="showRewardDetail">
+          <view class="achievement-icon-wrapper">
+            <text class="achievement-icon {{item.unlocked ? 'active' : ''}}">{{item.icon}}</text>
+            <view class="achievement-status {{item.unlocked ? 'unlocked' : 'locked'}}">
+              <text class="status-text">{{item.unlocked ? '已获得' : '未解锁'}}</text>
+            </view>
+          </view>
+          
+          <view class="achievement-info">
+            <text class="achievement-name">{{item.name}}</text>
+            <text class="achievement-description">{{item.description}}</text>
+            <view class="achievement-points">
+              <text class="points-badge">🌟 {{item.points}}积分</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 级别进度奖励 -->
+  <view class="level-rewards-section">
+    <view class="section-header">
+      <text class="section-title">📊 级别进度</text>
+    </view>
+
+    <view class="level-progress-grid">
+      <view class="level-progress-item">
+        <view class="level-header">
+          <text class="level-name">初级</text>
+          <text class="level-stats">{{levelRewards.初级.completed}}/{{levelRewards.初级.total}}</text>
+        </view>
+        <view class="level-bar">
+          <view class="level-fill" style="width: {{levelRewards.初级.percentage}}%"></view>
+        </view>
+        <view class="level-percentage">
+          <text class="percentage-text">{{levelRewards.初级.percentage}}%</text>
+        </view>
+      </view>
+
+      <view class="level-progress-item">
+        <view class="level-header">
+          <text class="level-name">中级</text>
+          <text class="level-stats">{{levelRewards.中级.completed}}/{{levelRewards.中级.total}}</text>
+        </view>
+        <view class="level-bar">
+          <view class="level-fill" style="width: {{levelRewards.中级.percentage}}%"></view>
+        </view>
+        <view class="level-percentage">
+          <text class="percentage-text">{{levelRewards.中级.percentage}}%</text>
+        </view>
+      </view>
+
+      <view class="level-progress-item">
+        <view class="level-header">
+          <text class="level-name">高级</text>
+          <text class="level-stats">{{levelRewards.高级.completed}}/{{levelRewards.高级.total}}</text>
+        </view>
+        <view class="level-bar">
+          <view class="level-fill" style="width: {{levelRewards.高级.percentage}}%"></view>
+        </view>
+        <view class="level-percentage">
+          <text class="percentage-text">{{levelRewards.高级.percentage}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 兑换商城 -->
+  <view class="exchange-shop-section">
+    <view class="section-header">
+      <text class="section-title">🛍️ 积分商城</text>
+      <view class="shop-balance">
+        <text class="balance-text">余额: {{rewardPoints}}积分</text>
+      </view>
+    </view>
+
+    <view class="exchange-items-grid">
+      <block wx:for="{{exchangeShop}}" wx:key="id">
+        <view 
+          class="exchange-item {{rewardPoints >= item.points ? 'available' : 'unavailable'}}"
+          data-item="{{item}}"
+          bindtap="showExchangeDetail">
+          <view class="item-icon-wrapper">
+            <text class="item-icon">{{item.icon}}</text>
+          </view>
+          
+          <view class="item-info">
+            <text class="item-name">{{item.name}}</text>
+            <text class="item-description">{{item.description}}</text>
+          </view>
+
+          <view class="item-points">
+            <text class="points-value">{{item.points}}</text>
+            <text class="points-unit">积分</text>
+          </view>
+
+          <view class="item-status">
+            <text class="status-text {{rewardPoints >= item.points ? 'available' : 'unavailable'}}">
+              {{rewardPoints >= item.points ? '可兑换' : '积分不足'}}
+            </text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 积分说明 -->
+  <view class="points-explanation-section">
+    <view class="explanation-card">
+      <view class="explanation-header">
+        <text class="explanation-title">💡 积分获取规则</text>
+      </view>
+      <view class="explanation-content">
+        <view class="rule-item">
+          <text class="rule-icon">📖</text>
+          <view class="rule-content">
+            <text class="rule-text">每背诵一首古诗词</text>
+            <text class="rule-points">+10积分</text>
+          </view>
+        </view>
+        <view class="rule-item">
+          <text class="rule-icon">🔥</text>
+          <view class="rule-content">
+            <text class="rule-text">连续打卡7天以上</text>
+            <text class="rule-points">+5积分/天</text>
+          </view>
+        </view>
+        <view class="rule-item">
+          <text class="rule-icon">💪</text>
+          <view class="rule-content">
+            <text class="rule-text">连续打卡3-6天</text>
+            <text class="rule-points">+3积分/天</text>
+          </view>
+        </view>
+        <view class="rule-item">
+          <text class="rule-icon">🌟</text>
+          <view class="rule-content">
+            <text class="rule-text">首次连续打卡</text>
+            <text class="rule-points">+2积分</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 兑换确认弹窗 -->
+  <view class="modal-overlay" wx:if="{{showExchangeConfirm}}" bindtap="hideExchangeConfirm">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">确认兑换</text>
+        <view class="modal-close" bindtap="hideExchangeConfirm">✕</view>
+      </view>
+      
+      <view class="exchange-confirm-info">
+        <view class="confirm-item">
+          <text class="confirm-icon">{{selectedExchangeItem.icon}}</text>
+          <text class="confirm-name">{{selectedExchangeItem.name}}</text>
+        </view>
+        
+        <view class="confirm-description">
+          <text class="description-text">{{selectedExchangeItem.description}}</text>
+        </view>
+        
+        <view class="confirm-points">
+          <view class="points-row">
+            <text class="points-label">所需积分:</text>
+            <text class="points-value">{{selectedExchangeItem.points}}</text>
+          </view>
+          <view class="points-row">
+            <text class="points-label">当前积分:</text>
+            <text class="points-value">{{rewardPoints}}</text>
+          </view>
+          <view class="points-row highlight">
+            <text class="points-label">剩余积分:</text>
+            <text class="points-value">{{rewardPoints - selectedExchangeItem.points}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <view class="modal-button modal-cancel" bindtap="hideExchangeConfirm">取消</view>
+        <view class="modal-button modal-confirm" bindtap="confirmExchange">确认兑换</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-notice">
+    <text class="notice-text">📌 兑换后积分会相应扣除，请谨慎选择</text>
+  </view>
+</view>

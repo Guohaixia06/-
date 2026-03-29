@@ -1,0 +1,197 @@
+<!--pages/search/search.wxml-->
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-section">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input"
+        placeholder="搜索诗词、作者、朝代、关键词..."
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <view class="search-actions">
+        <view class="clear-btn" bindtap="clearSearch" wx:if="{{searchKeyword}}">
+          <text class="clear-icon">✕</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 搜索过滤器 -->
+    <view class="search-filters">
+      <view class="filter-item" bindtap="showFilterMenu">
+        <text class="filter-icon">🔽</text>
+        <text class="filter-text">{{selectedFilter}}</text>
+      </view>
+      
+      <view class="filter-item" bindtap="changeSort" data-sort="relevance">
+        <text class="filter-icon">📊</text>
+        <text class="filter-text">相关度</text>
+      </view>
+      
+      <view class="filter-item" bindtap="changeSort" data-sort="level">
+        <text class="filter-icon">📈</text>
+        <text class="filter-text">难度</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-results-section" wx:if="{{searchKeyword}}">
+    <view class="results-header">
+      <text class="results-title">📝 搜索结果</text>
+      <text class="results-count">{{searchResults.length}}首</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{isSearching}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">AI正在搜索中...</text>
+    </view>
+
+    <!-- 搜索结果列表 -->
+    <view class="results-list" wx:if="{{!isSearching}}">
+      <block wx:for="{{searchResults}}" wx:key="id">
+        <view 
+          class="result-item"
+          data-id="{{item.id}}"
+          bindtap="goToDetail">
+          <view class="result-content">
+            <view class="result-header">
+              <view class="result-title-section">
+                <text class="result-title">{{item.title}}</text>
+                <view class="result-difficulty" style="background-color: {{getDifficultyColor(item.difficulty)}}">
+                  <text class="difficulty-text">{{getDifficultyText(item.difficulty)}}</text>
+                </view>
+              </view>
+              <text class="result-author">{{item.author}} · {{item.dynasty}}</text>
+            </view>
+            
+            <view class="result-preview">
+              <text class="preview-text">{{item.content.split('\n')[0]}}</text>
+              <text class="preview-ellipsis">...</text>
+            </view>
+
+            <view class="result-footer">
+              <view class="result-tags">
+                <block wx:for="{{item.keywords}}" wx:key="*this">
+                  <text class="tag tag-warning">{{item}}</text>
+                </block>
+              </view>
+              <view class="result-action">
+                <text class="action-text">查看详情</text>
+                <text class="action-icon">→</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{searchResults.length === 0 && !isSearching}}">
+        <text class="empty-icon">🔍</text>
+        <text class="empty-text">没有找到相关诗词</text>
+        <text class="empty-hint">试试搜索其他关键词</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索建议和历史 -->
+  <view class="search-suggestions-section" wx:if="{{!searchKeyword}}">
+    <!-- 热门搜索 -->
+    <view class="suggestions-group">
+      <view class="group-header">
+        <text class="group-title">🔥 热门搜索</text>
+      </view>
+      <view class="keywords-grid">
+        <block wx:for="{{hotKeywords}}" wx:key="*this">
+          <view 
+            class="keyword-item"
+            data-keyword="{{item}}"
+            bindtap="searchByKeyword">
+            <text class="keyword-text">{{item}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 分类搜索 -->
+    <view class="suggestions-group">
+      <view class="group-header">
+        <text class="group-title">📂 分类浏览</text>
+      </view>
+      <view class="categories-grid">
+        <block wx:for="{{searchCategories}}" wx:key="name">
+          <view 
+            class="category-item"
+            data-category="{{item.name}}"
+            bindtap="searchByCategory">
+            <text class="category-icon">{{item.icon}}</text>
+            <text class="category-name">{{item.name}}</text>
+            <text class="category-count">{{item.count}}首</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 搜索历史 -->
+    <view class="suggestions-group" wx:if="{{searchHistory.length > 0}}">
+      <view class="group-header">
+        <text class="group-title">📜 搜索历史</text>
+        <view class="clear-history" bindtap="clearHistory">
+          <text class="clear-text">清除</text>
+        </view>
+      </view>
+      <view class="history-list">
+        <block wx:for="{{searchHistory}}" wx:key="*this">
+          <view 
+            class="history-item"
+            data-keyword="{{item}}"
+            bindtap="searchByKeyword">
+            <text class="history-text">{{item}}</text>
+            <text class="history-icon">🕐</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 搜索提示 -->
+    <view class="search-tips">
+      <view class="tips-card">
+        <view class="tips-header">
+          <text class="tips-title">💡 搜索技巧</text>
+        </view>
+        <view class="tips-content">
+          <text class="tip-text">• 可以搜索诗词标题、作者、朝代</text>
+          <text class="tip-text">• 试试搜索关键词，如"思乡"、"春天"</text>
+          <text class="tip-text">• 可以搜索朝代名称，如"唐诗"、"宋词"</text>
+          <text class="tip-text">• 支持模糊搜索，输入部分文字即可</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选菜单弹窗 -->
+  <view class="filter-menu" wx:if="{{showFilterMenu}}">
+    <view class="menu-overlay" bindtap="hideFilterMenu"></view>
+    <view class="menu-content">
+      <view class="menu-header">
+        <text class="menu-title">筛选条件</text>
+        <view class="menu-close" bindtap="hideFilterMenu">✕</view>
+      </view>
+      
+      <view class="filter-options">
+        <block wx:for="{{filterOptions}}" wx:key="*this">
+          <view 
+            class="filter-option {{selectedFilter === item ? 'selected' : ''}}"
+            data-filter="{{item}}"
+            bindtap="selectFilter">
+            <text class="option-text">{{item}}</text>
+            <view class="option-check {{selectedFilter === item ? 'visible' : ''}}">✓</view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>

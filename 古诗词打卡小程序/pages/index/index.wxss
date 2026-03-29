@@ -1,0 +1,560 @@
+/* pages/index/index.wxss */
+
+/* 顶部日期和问候样式 */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 10px 0;
+}
+
+.date-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.date-text {
+  font-size: 14px;
+  color: #999;
+  font-weight: bold;
+}
+
+.greeting-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.2);
+  cursor: pointer;
+}
+
+.user-icon {
+  font-size: 20px;
+}
+
+/* 打卡进度卡片样式 */
+.progress-card {
+  background: linear-gradient(135deg, #FFFAF0 0%, #F5F5DC 100%);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.1);
+  border: 2px solid rgba(139, 69, 19, 0.1);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.progress-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.progress-count {
+  font-size: 14px;
+  color: #666;
+}
+
+.progress-percentage {
+  font-size: 28px;
+  font-weight: bold;
+  color: #DAA520;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: rgba(139, 69, 19, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8B4513 0%, #DAA520 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-stats {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 10px;
+  border-top: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-icon {
+  font-size: 20px;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #999;
+}
+
+/* 今日推荐诗词样式 */
+.recommended-poem-card {
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.03) 0%, rgba(218, 165, 32, 0.03) 100%);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: #DAA520;
+  font-weight: bold;
+  padding: 4px 10px;
+  background-color: rgba(218, 165, 32, 0.1);
+  border-radius: 8px;
+}
+
+.poem-preview {
+  background: #FFFAF0;
+  border-radius: 12px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.poem-preview:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 8px rgba(139, 69, 19, 0.1);
+}
+
+.poem-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.poem-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.poem-author {
+  font-size: 13px;
+  color: #999;
+}
+
+.poem-content {
+  margin-bottom: 12px;
+  padding: 10px;
+  background-color: rgba(139, 69, 19, 0.02);
+  border-radius: 8px;
+}
+
+.content-text {
+  font-size: 14px;
+  color: #333;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.content-ellipsis {
+  color: #999;
+  font-size: 14px;
+}
+
+.poem-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.action-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-icon {
+  font-size: 12px;
+  color: #DAA520;
+  font-weight: bold;
+  padding: 4px 8px;
+  background-color: rgba(218, 165, 32, 0.1);
+  border-radius: 6px;
+}
+
+.action-arrow {
+  display: flex;
+  align-items: center;
+}
+
+.arrow-text {
+  font-size: 14px;
+  color: #8B4513;
+  font-weight: bold;
+}
+
+/* 快捷操作样式 */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(139, 69, 19, 0.1);
+}
+
+.action-button:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 8px rgba(139, 69, 19, 0.15);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  color: #fff;
+}
+
+.button-secondary {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #8B4513;
+}
+
+.button-icon {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.button-text {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* 学习进度概览样式 */
+.learning-progress-card {
+  background: #FFFAF0;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.progress-item {
+  margin-bottom: 15px;
+}
+
+.progress-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.item-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.item-stats {
+  font-size: 14px;
+  color: #666;
+}
+
+.item-progress-bar {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(139, 69, 19, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.item-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8B4513 0%, #DAA520 100%);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.level-selector {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.level-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  background-color: rgba(139, 69, 19, 0.05);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.level-option.active {
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(218, 165, 32, 0.1) 100%);
+  border-color: #8B4513;
+}
+
+.level-name {
+  font-size: 13px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.level-count {
+  font-size: 11px;
+  color: #999;
+}
+
+/* 成就展示样式 */
+.achievements-card {
+  background: linear-gradient(135deg, rgba(218, 165, 32, 0.05) 0%, rgba(255, 215, 0, 0.05) 100%);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(218, 165, 32, 0.2);
+}
+
+.achievements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #FFFAF0;
+  border-radius: 10px;
+  border: 1px solid rgba(218, 165, 32, 0.2);
+}
+
+.achievement-icon {
+  font-size: 24px;
+}
+
+.achievement-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.achievement-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.achievement-description {
+  font-size: 12px;
+  color: #999;
+}
+
+.achievement-new {
+  font-size: 10px;
+  font-weight: bold;
+  color: #DAA520;
+  padding: 4px 8px;
+  background: rgba(218, 165, 32, 0.1);
+  border-radius: 6px;
+}
+
+/* 每日目标设置样式 */
+.goal-setting-card {
+  background: #FFFAF0;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.goal-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #DAA520;
+}
+
+.goal-description {
+  margin-bottom: 12px;
+  padding: 10px;
+  background-color: rgba(139, 69, 19, 0.02);
+  border-radius: 8px;
+}
+
+.description-text {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.goal-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.goal-button {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.goal-button:active {
+  transform: scale(0.98);
+}
+
+.goal-button-text {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* 学习提醒样式 */
+.learning-reminder {
+  margin-bottom: 20px;
+}
+
+.reminder-card {
+  background: linear-gradient(135deg, rgba(34, 139, 34, 0.05) 0%, rgba(50, 205, 50, 0.05) 100%);
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid rgba(34, 139, 34, 0.1);
+}
+
+.reminder-header {
+  margin-bottom: 10px;
+}
+
+.reminder-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #228B22;
+}
+
+.reminder-content {
+  padding: 12px;
+  background: rgba(34, 139, 34, 0.02);
+  border-radius: 8px;
+}
+
+.reminder-text {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 底部导航样式 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 20px 20px;
+  background: #FFFAF0;
+  border-top: 1px solid rgba(139, 69, 19, 0.1);
+  box-shadow: 0 -2px 8px rgba(139, 69, 19, 0.1);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+}
+
+.nav-item.nav-active {
+  opacity: 1;
+}
+
+.nav-icon {
+  font-size: 20px;
+}
+
+.nav-text {
+  font-size: 11px;
+  color: #8B4513;
+  font-weight: bold;
+}

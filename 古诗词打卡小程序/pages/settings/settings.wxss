@@ -1,0 +1,437 @@
+/* pages/settings/settings.wxss */
+
+/* 用户统计卡片样式 */
+.user-stats-card {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+}
+
+.stats-header {
+  margin-bottom: 15px;
+}
+
+.stats-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.stats-content {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.stats-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #FFD700;
+}
+
+.stats-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 设置选项样式 */
+.settings-section {
+  background: #FFFAF0;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #8B4513;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.05);
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.setting-label {
+  font-size: 15px;
+  font-weight: bold;
+  color: #333;
+}
+
+.setting-description {
+  font-size: 12px;
+  color: #999;
+}
+
+.setting-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-value {
+  font-size: 14px;
+  color: #8B4513;
+  font-weight: bold;
+}
+
+.control-arrow {
+  font-size: 20px;
+  color: #999;
+}
+
+/* 级别选择器样式 */
+.level-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.level-option {
+  padding: 8px 16px;
+  background: rgba(139, 69, 19, 0.05);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.level-option.active {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  border-color: #8B4513;
+}
+
+.level-option.active .level-text {
+  color: #fff;
+}
+
+.level-text {
+  font-size: 13px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+/* 开关样式 */
+.setting-switch {
+  cursor: pointer;
+}
+
+.switch-track {
+  width: 44px;
+  height: 24px;
+  background: rgba(139, 69, 19, 0.2);
+  border-radius: 12px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.switch-track.active {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+}
+
+.switch-thumb {
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.switch-thumb.active {
+  left: 22px;
+}
+
+/* 级别进度卡片样式 */
+.level-progress-card {
+  background: rgba(139, 69, 19, 0.03);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.progress-label {
+  font-size: 14px;
+  color: #666;
+}
+
+.progress-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(139, 69, 19, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8B4513 0%, #DAA520 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-percentage {
+  text-align: center;
+}
+
+.percentage-text {
+  font-size: 14px;
+  font-weight: bold;
+  color: #DAA520;
+}
+
+/* 危险操作样式 */
+.setting-danger {
+  color: #F56C6C;
+}
+
+.setting-danger .setting-label {
+  color: #F56C6C;
+}
+
+.text-danger {
+  color: #F56C6C !important;
+}
+
+/* 关于卡片样式 */
+.about-card {
+  background: rgba(139, 69, 19, 0.03);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8B4513;
+  text-align: center;
+}
+
+.about-version {
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+}
+
+.about-description {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.about-features {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.feature-item {
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #FFFAF0;
+  border-radius: 16px;
+  padding: 20px;
+  width: 80%;
+  max-width: 320px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.modal-close {
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 目标选择器样式 */
+.goal-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.goal-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: rgba(139, 69, 19, 0.05);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.goal-option.selected {
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(218, 165, 32, 0.1) 100%);
+  border-color: #8B4513;
+}
+
+.goal-text {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.goal-option.selected .goal-text {
+  color: #8B4513;
+}
+
+.goal-check {
+  font-size: 18px;
+  color: #8B4513;
+  font-weight: bold;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.goal-check.visible {
+  opacity: 1;
+}
+
+/* 时间选择器样式 */
+.time-picker {
+  padding: 16px;
+  background: rgba(139, 69, 19, 0.05);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.time-display {
+  font-size: 32px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+/* 弹窗底部样式 */
+.modal-footer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.modal-button {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-cancel {
+  background: rgba(139, 69, 19, 0.05);
+  color: #8B4513;
+}
+
+.modal-button:active {
+  transform: scale(0.98);
+}
+
+/* 页面底部样式 */
+.page-footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 10px;
+}
+
+.footer-text {
+  font-size: 12px;
+  color: #999;
+  font-style: italic;
+}

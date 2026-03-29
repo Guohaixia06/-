@@ -1,0 +1,359 @@
+/* pages/learn/learn.wxss */
+
+/* 级别选择器样式 */
+.level-selector {
+  margin-bottom: 20px;
+}
+
+.level-tabs {
+  display: flex;
+  background: #FFFAF0;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.1);
+}
+
+.level-tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.level-tab.active {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(139, 69, 19, 0.3);
+}
+
+.level-name {
+  font-size: 15px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.level-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.progress-text {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.mini-progress-bar {
+  width: 40px;
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  margin-top: 3px;
+  overflow: hidden;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  background-color: #FFD700;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* 搜索栏样式 */
+.search-section {
+  margin-bottom: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #FFFAF0;
+  border-radius: 12px;
+  padding: 12px 15px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.1);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.search-input {
+  flex: 1;
+  font-size: 15px;
+  color: #333;
+}
+
+.search-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clear-btn {
+  font-size: 13px;
+  color: #8B4513;
+  cursor: pointer;
+}
+
+.search-icon {
+  font-size: 18px;
+}
+
+/* 学习进度概览样式 */
+.progress-overview {
+  margin-bottom: 20px;
+}
+
+.overview-card {
+  background: linear-gradient(135deg, #FFFAF0 0%, #F5F5DC 100%);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(139, 69, 19, 0.1);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.overview-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.overview-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.overview-percentage {
+  font-size: 24px;
+  font-weight: bold;
+  color: #DAA520;
+}
+
+.overview-bar {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(139, 69, 19, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.overview-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #8B4513 0%, #DAA520 100%);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.overview-stats {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 10px;
+  border-top: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+  margin-top: 3px;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 30px;
+  background-color: rgba(139, 69, 19, 0.2);
+}
+
+/* 诗词列表样式 */
+.poems-list {
+  margin-bottom: 20px;
+}
+
+.poem-item {
+  background: #FFFAF0;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.poem-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 8px rgba(139, 69, 19, 0.15);
+}
+
+.poem-item.completed {
+  background: rgba(34, 139, 34, 0.05);
+  border-left: 4px solid #228B22;
+}
+
+.poem-content {
+  padding: 15px;
+}
+
+.poem-header {
+  margin-bottom: 10px;
+}
+
+.poem-title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.poem-title {
+  font-size: 17px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-text {
+  font-size: 12px;
+  color: #666;
+}
+
+.poem-item.completed .status-text {
+  color: #228B22;
+  font-weight: bold;
+}
+
+.poem-author {
+  font-size: 13px;
+  color: #666;
+}
+
+.poem-preview {
+  margin: 10px 0;
+  padding: 10px;
+  background-color: rgba(139, 69, 19, 0.05);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.preview-text {
+  font-size: 14px;
+  color: #333;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.preview-ellipsis {
+  color: #999;
+  font-size: 14px;
+}
+
+.poem-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.poem-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.poem-action {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.action-text {
+  font-size: 14px;
+  color: #8B4513;
+  font-weight: bold;
+}
+
+.action-icon {
+  font-size: 16px;
+}
+
+/* 空状态样式 */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.empty-text {
+  font-size: 16px;
+  color: #666;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.empty-hint {
+  font-size: 14px;
+  color: #999;
+  display: block;
+}
+
+/* 学习提示样式 */
+.learning-tips {
+  margin-bottom: 20px;
+}
+
+.tips-card {
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(218, 165, 32, 0.05) 100%);
+  border-radius: 12px;
+  padding: 15px;
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.tips-header {
+  margin-bottom: 10px;
+}
+
+.tips-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.tips-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tips-text {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+}

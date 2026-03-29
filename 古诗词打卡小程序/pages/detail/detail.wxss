@@ -1,0 +1,491 @@
+/* pages/detail/detail.wxss */
+
+/* 诗词头部信息样式 */
+.poem-header {
+  background: linear-gradient(135deg, #FFFAF0 0%, #F5F5DC 100%);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.1);
+  border: 2px solid rgba(139, 69, 19, 0.1);
+}
+
+.poem-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.poem-title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.poem-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #8B4513;
+  flex: 1;
+}
+
+.completion-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.completion-badge.pending {
+  background-color: rgba(139, 69, 19, 0.1);
+  color: #8B4513;
+}
+
+.completion-badge.completed {
+  background-color: rgba(34, 139, 34, 0.1);
+  color: #228B22;
+}
+
+.badge-icon {
+  font-size: 16px;
+}
+
+.badge-text {
+  font-size: 13px;
+}
+
+.poem-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.poem-author {
+  font-size: 16px;
+  font-weight: bold;
+  color: #666;
+}
+
+.poem-dynasty {
+  font-size: 14px;
+  color: #999;
+  padding: 4px 10px;
+  background-color: rgba(139, 69, 19, 0.05);
+  border-radius: 8px;
+}
+
+.poem-difficulty {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.difficulty-label {
+  font-size: 12px;
+  color: #999;
+}
+
+.difficulty-level {
+  font-size: 13px;
+  font-weight: bold;
+  color: #DAA520;
+}
+
+.poem-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 诗词内容样式 */
+.poem-content-section {
+  background: #FFFAF0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.content-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.control-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background-color: rgba(139, 69, 19, 0.05);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.control-btn:active {
+  background-color: rgba(139, 69, 19, 0.1);
+}
+
+.control-icon {
+  font-size: 14px;
+}
+
+.control-text {
+  font-size: 12px;
+  color: #666;
+}
+
+.poem-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background-color: rgba(139, 69, 19, 0.02);
+  border-radius: 8px;
+}
+
+.poem-line {
+  padding: 8px 0;
+  border-left: 3px solid rgba(139, 69, 19, 0.1);
+  padding-left: 12px;
+}
+
+.poem-line.hidden {
+  display: none;
+}
+
+.poem-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #333;
+  font-family: "KaiTi", "楷体", serif;
+}
+
+.show-more-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  color: #8B4513;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.show-more-hint:active {
+  color: #DAA520;
+}
+
+.hint-text {
+  font-size: 14px;
+}
+
+.hint-icon {
+  font-size: 12px;
+}
+
+.pinyin-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  background-color: rgba(139, 69, 19, 0.02);
+  border-radius: 8px;
+}
+
+.pinyin-line {
+  padding: 6px 0;
+}
+
+.pinyin-line.hidden {
+  display: none;
+}
+
+.pinyin-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666;
+  font-style: italic;
+}
+
+/* 诗词注释样式 */
+.poem-notes-section {
+  background: #FFFAF0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.08);
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.expand-icon {
+  font-size: 14px;
+  color: #8B4513;
+}
+
+.notes-content {
+  padding: 12px;
+  background-color: rgba(139, 69, 19, 0.02);
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.notes-text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+}
+
+/* 操作按钮组样式 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.action-group {
+  display: flex;
+  gap: 10px;
+}
+
+.action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+  box-shadow: 0 2px 6px rgba(139, 69, 19, 0.1);
+}
+
+.action-button:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 8px rgba(139, 69, 19, 0.15);
+}
+
+.button-check-in {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  color: #fff;
+}
+
+.button-check-in.completed {
+  background: linear-gradient(135deg, #228B22 0%, #32CD32 100%);
+}
+
+.button-read {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  color: #fff;
+}
+
+.button-read.reading {
+  background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+  animation: pulse 2s infinite;
+}
+
+.button-read.reading .button-icon {
+  animation: bounce 1s infinite;
+}
+
+.button-speed {
+  background: linear-gradient(135deg, #9C27B0 0%, #BA68C8 100%);
+  color: #fff;
+}
+
+.button-favorite {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #8B4513;
+}
+
+.button-copy {
+  background: linear-gradient(135deg, #4169E1 0%, #6495ED 100%);
+  color: #fff;
+}
+
+.button-share {
+  background: linear-gradient(135deg, #20B2AA 0%, #40E0D0 100%);
+  color: #fff;
+}
+
+.button-icon {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.button-text {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* 学习提示样式 */
+.learning-hints {
+  margin-bottom: 16px;
+}
+
+.hint-card {
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(218, 165, 32, 0.05) 100%);
+  border-radius: 12px;
+  padding: 15px;
+  border: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.hint-header {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+}
+
+.hint-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #8B4513;
+}
+
+.hint-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hint-text {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 打卡说明样式 */
+.check-in-guide {
+  margin-bottom: 16px;
+}
+
+.guide-card {
+  background: linear-gradient(135deg, rgba(34, 139, 34, 0.05) 0%, rgba(50, 205, 50, 0.05) 100%);
+  border-radius: 12px;
+  padding: 15px;
+  border: 1px solid rgba(34, 139, 34, 0.1);
+}
+
+.guide-header {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(34, 139, 34, 0.1);
+}
+
+.guide-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #228B22;
+}
+
+.guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #228B22 0%, #32CD32 100%);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  padding-top: 2px;
+}
+
+/* 复习建议样式 */
+.review-suggestions {
+  margin-bottom: 16px;
+}
+
+.suggestion-card {
+  background: linear-gradient(135deg, rgba(218, 165, 32, 0.05) 0%, rgba(255, 215, 0, 0.05) 100%);
+  border-radius: 12px;
+  padding: 15px;
+  border: 1px solid rgba(218, 165, 32, 0.1);
+}
+
+.suggestion-header {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(218, 165, 32, 0.1);
+}
+
+.suggestion-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #DAA520;
+}
+
+.suggestion-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggestion-text {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 朗读动画效果 */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.6);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
